@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dinilland - Produk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --green-sage: #4C7067;
+      --cream-bg: #F7F2EE;
+      --border-line: #E0DDD8;
+      --primary-text: #374151;
+    }
+    .social-icon {
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+    .social-icon:hover {
+      transform: translateY(-3px) scale(1.1);
+      color: var(--cream-bg);
+    }
+    .product-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary-active': 'var(--green-sage)',
+            'section-bg': 'var(--cream-bg)',
+            'border-light': 'var(--border-line)',
+            'primary-text': 'var(--primary-text)',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          borderRadius: {
+            'xl': '1rem',
+            '2xl': '1.5rem',
+            '3xl': '3rem',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-white font-sans text-[var(--primary-text)]">
+
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-4 sm:px-6 py-3 sm:py-4 flex justify-between items-center border-b border-[var(--border-line)]">
+      <div class="flex items-center gap-3">
+        <img src="logodinilland-removebg-preview.jpeg" alt="Logo Dinilland" class="w-32 sm:w-40 md:w-48 h-auto" />
+      </div>
+      <nav class="hidden md:flex gap-6 lg:gap-10 text-gray-700 font-medium text-base lg:text-lg">
+        <a href="homedinilland.html" class="hover:text-[var(--green-sage)] transition-colors">BERANDA</a>
+        <a href="aboutdinilland.html" class="hover:text-[var(--green-sage)] transition-colors">TENTANG KAMI</a>
+        <a href="productdinilland.html" class="text-[var(--green-sage)] font-semibold border-b-4 border-[var(--green-sage)] pb-1">PRODUK</a>
+        <a href="contactdinilland.html" class="hover:text-[var(--green-sage)] transition-colors">KONTAK</a>
+      </nav>
+
+      <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg text-[var(--primary-text)] focus:outline-none hover:bg-gray-100" onclick="toggleMenu()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" x2="20" y1="12" y2="12" />
+          <line x1="4" x2="20" y1="6" y2="6" />
+          <line x1="4" x2="20" y1="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-[var(--green-sage)] w-full">
+      <div class="container mx-auto px-4 py-4 space-y-3">
+        <a href="homedinilland.html" class="block text-white hover:text-[var(--cream-bg)]">BERANDA</a>
+        <a href="aboutdinilland.html" class="block text-white hover:text-[var(--cream-bg)]">TENTANG KAMI</a>
+        <a href="productdinilland.html" class="block text-white font-semibold">PRODUK</a>
+        <a href="contactdinilland.html" class="block text-white hover:text-[var(--cream-bg)]">KONTAK</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="max-w-6xl mx-auto py-12 px-4 sm:px-6">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl font-semibold text-[var(--green-sage)] mb-3">Galeri Produk</h2>
+      <p class="text-gray-700 text-base max-w-2xl mx-auto">Busana batik dirancang dengan gaya kontemporer dan modern, dibuat secara khusus dengan jahitan yang disesuaikan untuk menjamin kualitas premium dan ukuran yang pas di badan pelanggan. Produk ini mempertahankan kekayaan motif batik tradisional sekaligus mengadopsi tren mode terkini.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <div class="product-card bg-white rounded-xl shadow-sm border border-[var(--border-line)] overflow-hidden group">
+      <img src="zaskia.jpeg" alt="Zaskia Gamis Batik Biru" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-700" />
+      <div class="p-6">
+        <h3 class="text-xl font-semibold text-[var(--green-sage)] mb-2">Zaskia Gamis Batik Biru</h3>
+        <p class="text-sm text-gray-600 mb-4">Gamis batik yang memukau dengan perpaduan motif tradisional Parang...</p>
+        <div class="flex justify-between items-center">
+          <span class="font-bold text-[var(--primary-text)]">IDR 150.000,00</span>
+          <a href="https://wa.me/6281398206022?text=Halo%20Dinilland,%20saya%20ingin%20pesan%20Zaskia%20Gamis%20Batik%20Biru"
+             target="_blank"
+             class="bg-[var(--green-sage)] text-white text-sm px-4 py-2 rounded-lg hover:bg-opacity-90 transition inline-block">
+            Add to Cart
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card bg-white rounded-xl shadow-sm border border-[var(--border-line)] overflow-hidden group">
+      <img src="shakiraklasik.jpeg" alt="Shakira Klasik Gamis Batik" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-700" />
+      <div class="p-6">
+        <h3 class="text-xl font-semibold text-[var(--green-sage)] mb-2">Shakira Klasik Gamis Batik</h3>
+        <p class="text-sm text-gray-600 mb-4">Gamis batik elegan dengan cutting model dress yang anggun...</p>
+        <div class="flex justify-between items-center">
+          <span class="font-bold text-[var(--primary-text)]">IDR 150.000,00</span>
+          <a href="https://wa.me/6281398206022?text=Halo%20Dinilland,%20saya%20ingin%20pesan%20Shakira%20Klasik%20Gamis%20Batik"
+             target="_blank"
+             class="bg-[var(--green-sage)] text-white text-sm px-4 py-2 rounded-lg hover:bg-opacity-90 transition inline-block">
+            Add to Cart
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card bg-white rounded-xl shadow-sm border border-[var(--border-line)] overflow-hidden group">
+      <img src="alda.jpeg" alt="Alda Ungu Gamis Batik" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-700" />
+      <div class="p-6">
+        <h3 class="text-xl font-semibold text-[var(--green-sage)] mb-2">Alda Ungu Gamis Batik</h3>
+        <p class="text-sm text-gray-600 mb-4">Gamis batik modern dengan motif daun yang fresh dan dinamis...</p>
+        <div class="flex justify-between items-center">
+          <span class="font-bold text-[var(--primary-text)]">IDR 150.000,00</span>
+          <a href="https://wa.me/6281398206022?text=Halo%20Dinilland,%20saya%20ingin%20pesan%20Alda%20Ungu%20Gamis%20Batik"
+             target="_blank"
+             class="bg-[var(--green-sage)] text-white text-sm px-4 py-2 rounded-lg hover:bg-opacity-90 transition inline-block">
+            Add to Cart
+          </a>
+        </div>
+      </div>
+    </div>
+
+
+<div class="product-card bg-white rounded-xl shadow-sm border border-[var(--border-line)] overflow-hidden group">
+  <div class="relative overflow-hidden">
+    <img src="jayanthi.jpeg" alt="Gamis Paris Jayanti" class="w-full h-48 sm:h-56 md:h-64 object-cover transition-transform duration-700 group-hover:scale-105" />
+  </div>
+  <div class="p-4 sm:p-6">
+    <h3 class="text-lg sm:text-xl font-semibold text-[var(--green-sage)] mb-2">Gamis Paris Jayanti</h3>
+    <p class="text-xs sm:text-sm text-gray-600 mb-4 line-clamp-3">
+      Gamis batik elegan dengan cutting model dress yang anggun, memadukan motif batik klasik pada bagian tengah dengan aksen motif pada bagian bawah. Warna cokelat tanah yang menawan dan desain yang jatuh (flowy) menjadikannya pilihan sempurna untuk tampilan formal, semi-formal, atau acara spesial.
+    </p>
+    <div class="flex justify-between items-center">
+      <span class="text-sm sm:text-base md:text-lg font-bold text-[var(--primary-text)]">IDR 285.000,00</span>
+      <a 
+        href="https://wa.me/6281398206022?text=Halo%20Dinilland,%20saya%20ingin%20pesan%20Gamis%20Paris%20Jayanti"
+        target="_blank"
+        class="bg-[var(--green-sage)] text-white text-xs sm:text-sm px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg hover:bg-opacity-90 transition inline-block">
+        Add to Cart
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="product-card bg-white rounded-xl shadow-sm border border-[var(--border-line)] overflow-hidden group">
+  <div class="relative overflow-hidden">
+    <img src="kemeja.jpeg" alt="Kemeja Batik Kusuma Hijau" class="w-full h-48 sm:h-56 md:h-64 object-cover transition-transform duration-700 group-hover:scale-105" />
+  </div>
+  <div class="p-4 sm:p-6">
+    <h3 class="text-lg sm:text-xl font-semibold text-[var(--green-sage)] mb-2">Kemeja Batik Kusuma Hijau</h3>
+    <p class="text-xs sm:text-sm text-gray-600 mb-4 line-clamp-3">
+      Kemeja batik pria lengan pendek dengan motif floral yang padat dan modern. Perpaduan warna biru tosca cerah dan navy (biru gelap) menciptakan tampilan yang segar dan berkarakter, sangat cocok untuk gaya kasual maupun semi-formal.
+    </p>
+    <div class="flex justify-between items-center">
+      <span class="text-sm sm:text-base md:text-lg font-bold text-[var(--primary-text)]">IDR 225.000,00</span>
+      <a 
+        href="https://wa.me/6281398206022?text=Halo%20Dinilland,%20saya%20ingin%20pesan%20Kemeja%20Batik%20Kusuma%20Hijau"
+        target="_blank"
+        class="bg-[var(--green-sage)] text-white text-xs sm:text-sm px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg hover:bg-opacity-90 transition inline-block">
+        Add to Cart
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="product-card bg-white rounded-xl shadow-sm border border-[var(--border-line)] overflow-hidden group">
+  <div class="relative overflow-hidden">
+    <img src="tunik.jpeg" alt="Tunik Anggi Biru" class="w-full h-48 sm:h-56 md:h-64 object-cover transition-transform duration-700 group-hover:scale-105" />
+  </div>
+  <div class="p-4 sm:p-6">
+    <h3 class="text-lg sm:text-xl font-semibold text-[var(--green-sage)] mb-2">Tunik Anggi Biru</h3>
+    <p class="text-xs sm:text-sm text-gray-600 mb-4 line-clamp-3">
+      Tunik batik dengan perpaduan motif geometris dan tradisional dalam warna navy dan cream yang lembut. Bahan Rayon yang ringan, adem, dan flowy menjadikannya pilihan nyaman untuk gaya kasual sehari-hari atau semi-formal.
+    </p>
+    <div class="flex justify-between items-center">
+      <span class="text-sm sm:text-base md:text-lg font-bold text-[var(--primary-text)]">IDR 245.000,00</span>
+      <a 
+        href="https://wa.me/6281398206022?text=Halo%20Dinilland,%20saya%20ingin%20pesan%20Tunik%20Anggi%20Biru"
+        target="_blank"
+        class="bg-[var(--green-sage)] text-white text-xs sm:text-sm px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg hover:bg-opacity-90 transition inline-block">
+        Add to Cart
+      </a>
+    </div>
+  </div>
+</div>
+
+
+    </div>
+  </section>
+  </main>
+  <footer class="bg-[var(--green-sage)] text-white py-10 mt-10">
+                <div class="container mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">Dinilland<span class="text-[var(--cream-bg)]">.id</span></h3>
+                        <p class="text-sm text-gray-200">Fesyen muslim batik modern yang elegan dan berbudaya.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-4">Menu</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="aboutdinilland.html" class="hover:text-[var(--cream-bg)] transition-colors">Tentang Kami</a></li>
+                            <li><a href="productdinilland.html" class="hover:text-[var(--cream-bg)] transition-colors">Galeri Produk</a></li>
+                            <li><a href="contactdinilland.html" class="hover:text-[var(--cream-bg)] transition-colors">Formulir Kontak</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-4">Hubungi Kami</h4>
+                        <ul class="space-y-2 text-sm text-gray-200">
+                            <li>Email: dinillandindonesia@gmail.com</li>
+                            <li>Telepon: +62 813-9820-6022</li>
+                            <li>Alamat: Jakarta, Indonesia</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-4">Ikuti Kami</h4>
+                        <div class="flex space-x-4">
+                            <a href="https://www.instagram.com/dinilland.id/" target="_blank" class="social-icon text-white hover:text-[var(--cream-bg)]">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.5" y1="6.5" y2="6.5"></line></svg>
+                            </a>
+                            <a href="https://www.facebook.com/dinilland.fashion/?ref=_xav_ig_profile_page_web#" target="_blank" class="social-icon text-white hover:text-[var(--cream-bg)]">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                            </a>
+                            <a href="https://wa.me/6281398206022" target="_blank" class="social-icon text-white hover:text-[var(--cream-bg)]">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+        <div class="text-center mt-10 border-t border-gray-600 pt-6">
+          <p class="text-xs text-gray-300">Copyright &copy; 2025 Dinilland.id. BWD01 Iwak Lele</p>
+        </div>
+      </footer>
+
+      <script>
+        function toggleMenu() {
+          const menu = document.getElementById('mobile-menu');
+          menu.classList.toggle('hidden');
+        }
+      </script>
+    </body>
+    </html>

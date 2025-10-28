@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dinilland - Kontak</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --green-sage: #4C7067;
+            --cream-bg: #F7F2EE;
+            --border-line: #E0DDD8;
+            --primary-text: #374151;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-active': 'var(--green-sage)',
+                        'section-bg': 'var(--cream-bg)',
+                        'border-light': 'var(--border-line)',
+                        'primary-text': 'var(--primary-text)',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                        '3xl': '3rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .social-icon {
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        .social-icon:hover {
+            transform: translateY(-3px) scale(1.1);
+            color: var(--cream-bg);
+        }
+        .input-error {
+            border-color: #ef4444; 
+        }
+    </style>
+</head>
+<body class="bg-white font-sans text-[var(--primary-text)]">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center border-b border-[var(--border-line)]">
+            <div class="flex items-center gap-3">
+                <img src="logodinilland-removebg-preview.jpeg" alt="Logo Dinilland" class="w-32 md:w-48 h-auto" />
+            </div>
+            <nav class="hidden md:flex gap-10 text-gray-700 font-medium text-lg">
+                <a href="homedinilland.html" class="hover:text-[var(--green-sage)] transition-colors">BERANDA</a>
+                <a href="aboutdinilland.html" class="hover:text-[var(--green-sage)] transition-colors">TENTANG KAMI</a>
+                <a href="productdinilland.html" class="hover:text-[var(--green-sage)] transition-colors">PRODUK</a>
+                <a href="contactdinilland.html" class="text-[var(--green-sage)] font-semibold border-b-4 border-[var(--green-sage)] pb-1">KONTAK</a>
+            </nav>
+
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg text-[var(--primary-text)] focus:outline-none" onclick="toggleMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-[var(--green-sage)] w-full">
+            <div class="container mx-auto px-6 py-4 space-y-4">
+                <a href="homedinilland.html" class="block text-white hover:text-[var(--cream-bg)] transition-colors">BERANDA</a>
+                <a href="aboutdinilland.html" class="block text-white hover:text-[var(--cream-bg)] transition-colors">TENTANG KAMI</a>
+                <a href="productdinilland.html" class="block text-white hover:text-[var(--cream-bg)] transition-colors">PRODUK</a>
+                <a href="contactdinilland.html" class="block text-white font-semibold">KONTAK</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 md:px-6 py-12">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-3xl md:text-4xl font-bold text-center text-[var(--green-sage)] mb-4">Hubungi Kami</h1>
+            <p class="text-center text-base md:text-lg text-gray-600 mb-10">Kirimkan pesan, pertanyaan, atau feedback Anda melalui formulir di bawah ini.</p>
+
+            <section class="bg-[var(--cream-bg)] p-6 md:p-10 rounded-3xl shadow-2xl">
+                <form id="contactForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap <span class="text-red-500">*</span></label>
+                            <input type="text" id="name" name="name" class="form-input w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-[var(--green-sage)] focus:border-[var(--green-sage)] focus:outline-none" placeholder="Masukkan nama Anda">
+                            <p id="nameError" class="text-red-500 text-xs mt-1 hidden">Nama tidak boleh kosong.</p>
+                        </div>
+
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email <span class="text-red-500">*</span></label>
+                            <input type="email" id="email" name="email" class="form-input w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-[var(--green-sage)] focus:border-[var(--green-sage)] focus:outline-none" placeholder="contoh@mail.com">
+                            <p id="emailError" class="text-red-500 text-xs mt-1 hidden">Masukkan format email yang valid.</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Nomor Telepon</label>
+                        <input type="tel" id="phone" name="phone" class="form-input w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-[var(--green-sage)] focus:border-[var(--green-sage)] focus:outline-none" placeholder="+62xxxxxxxxxxx">
+                        <p id="phoneError" class="text-red-500 text-xs mt-1 hidden">Masukkan format nomor telepon yang valid.</p>
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Pesan Anda <span class="text-red-500">*</span></label>
+                        <textarea id="message" name="message" rows="4" class="form-input w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-[var(--green-sage)] focus:border-[var(--green-sage)] focus:outline-none resize-none" placeholder="Tuliskan pesan atau feedback Anda di sini..."></textarea>
+                        <p id="messageError" class="text-red-500 text-xs mt-1 hidden">Pesan tidak boleh kosong.</p>
+                    </div>
+
+                    <button type="submit" class="w-full md:w-auto md:px-12 bg-[var(--green-sage)] text-white font-bold py-3 px-6 rounded-full hover:bg-opacity-80 transition-colors shadow-lg flex items-center justify-center space-x-2">
+                        <span>Kirim Pesan</span>
+                    </button>
+                </form>
+
+                <div id="successMessage" class="mt-6 p-4 bg-green-100 border border-green-400 text-green-700 rounded-xl hidden" role="alert">
+                    <p class="font-bold">Pesan Terkirim!</p>
+                    <p class="text-sm">Terima kasih atas pesan/feedback Anda. Kami akan segera merespon.</p>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <footer class="bg-[var(--green-sage)] text-white py-10 mt-10">
+        <div class="container mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+            <div><h3 class="text-2xl font-bold mb-4">Dinilland<span class="text-[var(--cream-bg)]">.id</span></h3><p class="text-sm text-gray-200">Fesyen muslim batik modern yang elegan dan berbudaya.</p></div>
+            <div><h4 class="font-semibold mb-4">Menu</h4><ul class="space-y-2 text-sm"><li><a href="aboutdinilland.html" class="hover:text-[var(--cream-bg)] transition-colors">Tentang Kami</a></li><li><a href="productdinilland.html" class="hover:text-[var(--cream-bg)] transition-colors">Galeri Produk</a></li><li><a href="contactdinilland.html" class="hover:text-[var(--cream-bg)] transition-colors">Formulir Kontak</a></li></ul></div>
+            <div><h4 class="font-semibold mb-4">Hubungi Kami</h4><ul class="space-y-2 text-sm text-gray-200"><li>Email: dinillandindonesia@gmail.com</li><li>Telepon: +62 813-9820-6022</li><li>Alamat: Jakarta, Indonesia</li></ul></div>
+            <div><h4 class="font-semibold mb-4">Ikuti Kami</h4><div class="flex space-x-4 mb-6">
+                    <a href="https://www.instagram.com/dinilland.id/" target="_blank" class="social-icon text-white hover:text-[var(--cream-bg)]"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.5" y1="6.5" y2="6.5"></line></svg></a>
+                    <a href="https://www.facebook.com/dinilland.fashion/?ref=_xav_ig_profile_page_web#" target="_blank" class="social-icon text-white hover:text-[var(--cream-bg)]"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                    <a href="https://wa.me/6281398206022" target="_blank" class="social-icon text-white hover:text-[var(--cream-bg)]"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></a>
+                </div></div>
+        </div>
+        <div class="text-center mt-10 border-t border-gray-600 pt-6">
+            <p class="text-xs text-gray-300">Copyright &copy; 2025 Dinilland.id. BWD01 Iwak Lele</p>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle mobile menu
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Form validation
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('contactForm');
+
+            function setError(inputId, errorId, message) {
+                const input = document.getElementById(inputId);
+                const errorElement = document.getElementById(errorId);
+                
+                if (message) {
+                    input.classList.add('input-error');
+                    input.classList.remove('focus:ring-[var(--green-sage)]', 'focus:border-[var(--green-sage)]');
+                    errorElement.innerText = message;
+                    errorElement.classList.remove('hidden');
+                } else {
+                    input.classList.remove('input-error');
+                    input.classList.add('focus:ring-[var(--green-sage)]', 'focus:border-[var(--green-sage)]');
+                    errorElement.classList.add('hidden');
+                }
+            }
+
+            function isValidEmail(email) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            }
+
+            function isValidPhone(phone) {
+                if (!phone) return true;
+                const cleanPhone = phone.replace(/[\s()-]/g, '');
+                return /^\+?(\d{8,15})$/.test(cleanPhone);
+            }
+
+            function validateForm(e) {
+                e.preventDefault();
+                let isValid = true;
+
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                // Hide success message initially
+                document.getElementById('successMessage').classList.add('hidden');
+
+                // Validate name
+                if (!name) {
+                    setError('name', 'nameError', 'Nama tidak boleh kosong.');
+                    isValid = false;
+                } else {
+                    setError('name', 'nameError', '');
+                }
+
+                // Validate email
+                if (!email) {
+                    setError('email', 'emailError', 'Email tidak boleh kosong.');
+                    isValid = false;
+                } else if (!isValidEmail(email)) {
+                    setError('email', 'emailError', 'Masukkan format email yang valid (contoh@mail.com).');
+                    isValid = false;
+                } else {
+                    setError('email', 'emailError', '');
+                }
+
+                // Validate message
+                if (!message) {
+                    setError('message', 'messageError', 'Pesan tidak boleh kosong.');
+                    isValid = false;
+                } else {
+                    setError('message', 'messageError', '');
+                }
+
+                // Validate phone (optional)
+                if (phone && !isValidPhone(phone)) {
+                    setError('phone', 'phoneError', 'Nomor telepon harus berupa angka (minimal 8 digit).');
+                    isValid = false;
+                } else {
+                    setError('phone', 'phoneError', '');
+                }
+
+                if (isValid) {
+                    // Show success message
+                    document.getElementById('successMessage').classList.remove('hidden');
+                    
+                    // Reset form
+                    form.reset();
+
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        document.getElementById('successMessage').classList.add('hidden');
+                    }, 5000);
+                }
+            }
+
+            // Add form submit handler
+            form.addEventListener('submit', validateForm);
+        });
+    </script>
+</body>
+</html>

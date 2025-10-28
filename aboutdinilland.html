@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dinilland - Tentang Kami</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --green-sage: #4C7067;
+            --cream-bg: #F7F2EE;
+            --border-line: #E0DDD8;
+            --primary-text: #374151;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-active': 'var(--green-sage)',
+                        'section-bg': 'var(--cream-bg)',
+                        'border-light': 'var(--border-line)',
+                        'primary-text': 'var(--primary-text)',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                        '3xl': '3rem',
+                    }
+                }
+            }
+        }
+    </script>
+        <style>
+            .social-icon {
+                transition: transform 0.3s ease, color 0.3s ease;
+            }
+            .social-icon:hover {
+                transform: translateY(-3px) scale(1.1);
+                color: var(--cream-bg);
+            }
+    </style>
+</head>
+<body class="bg-white font-sans text-[var(--primary-text)]">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center border-b border-[var(--border-line)]">
+            <div class="flex items-center gap-3">
+                <img src="logodinilland-removebg-preview.jpeg" alt="Logo Dinilland" class="w-32 md:w-48 h-auto" />
+            </div>
+            <nav class="hidden md:flex gap-10 text-gray-700 font-medium text-lg">
+                <a href="homedinilland.html" class="hover:text-[var(--green-sage)] transition-colors">BERANDA</a>
+                <a href="aboutdinilland.html" class="text-[var(--green-sage)] font-semibold border-b-4 border-[var(--green-sage)] pb-1">TENTANG KAMI</a>
+                <a href="productdinilland.html" class="hover:text-[var(--green-sage)] transition-colors">PRODUK</a>
+                <a href="contactdinilland.html" class="hover:text-[var(--green-sage)] transition-colors">KONTAK</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg text-[var(--primary-text)] focus:outline-none" onclick="toggleMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-[var(--green-sage)] w-full">
+            <div class="container mx-auto px-6 py-4 space-y-4">
+                <a href="homedinilland.html" class="block text-white hover:text-[var(--cream-bg)] transition-colors">BERANDA</a>
+                <a href="aboutdinilland.html" class="block text-white font-semibold">TENTANG KAMI</a>
+                <a href="productdinilland.html" class="block text-white hover:text-[var(--cream-bg)] transition-colors">PRODUK</a>
+                <a href="contactdinilland.html" class="block text-white hover:text-[var(--cream-bg)] transition-colors">KONTAK</a>
+            </div>
+        </div>
+    </header>
+        <main class="container mx-auto px-4 md:px-6 py-8 md:py-12">
+            <section class="bg-[var(--cream-bg)] p-6 md:p-10 rounded-3xl shadow-2xl">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                    <div class="space-y-4">
+                        <h2 class="text-3xl md:text-4xl font-semibold text-[var(--green-sage)]">Tentang Dinilland</h2>
+                        <p class="text-gray-700 text-base md:text-lg leading-relaxed">
+                            Dinilland adalah perusahaan mode kreatif yang berfokus pada pakaian batik yang dibuat khusus untuk gaya hidup modern. Misi kami adalah melestarikan warisan budaya batik sambil menyediakan busana yang penuh gaya, nyaman, dan berkualitas tinggi untuk segala kesempatan. Kami memadukan keterampilan tradisional dengan desain kontemporer untuk menghadirkan karya mode unik yang mewakili individualitas dan keanggunan.                        </p>
+                        <p class="text-gray-700 text-base md:text-lg leading-relaxed">
+                            Didirikan pada tahun 2020, Dinilland telah memperluas koleksinya hingga mencakup gamis, kemeja, tunik, dan banyak lagi. Setiap potong busana dibuat dengan cermat oleh perajin terampil, memastikan kualitas premium dan ukuran yang sempurna bagi pelanggan kami yang berharga.                                </p>
+                    </div>
+                    <div class="grid grid-cols-1 gap-4">
+                        <video controls playsinline muted loop preload="auto" aria-label="Dinilland workshop video" class="w-full h-[300px] md:h-[400px] object-cover rounded-xl shadow-md hover:shadow-xl transition-shadow">
+                            <source src="videoabout.mp4" type="video/mp4">
+                            Your browser does not support the video tag. <a href="videoabout.mp4">Download the video</a>.
+                        </video>
+                    </div>
+                </div>
+            </section>
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+        </main>
+        <footer class="bg-[var(--green-sage)] text-white py-10 mt-10">
+        <div class="container mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+            <div><h3 class="text-2xl font-bold mb-4">Dinilland<span class="text-[var(--cream-bg)]">.id</span></h3><p class="text-sm text-gray-200">Fesyen muslim batik modern yang elegan dan berbudaya.</p></div>
+            <div><h4 class="font-semibold mb-4">Menu</h4><ul class="space-y-2 text-sm"><li><a href="aboutdinilland.html" class="hover:text-[var(--cream-bg)] transition-colors">Tentang Kami</a></li><li><a href="productdinilland.html" class="hover:text-[var(--cream-bg)] transition-colors">Galeri Produk</a></li><li><a href="contactdinilland.html" class="hover:text-[var(--cream-bg)] transition-colors">Formulir Kontak</a></li></ul></div>
+            <div><h4 class="font-semibold mb-4">Hubungi Kami</h4><ul class="space-y-2 text-sm text-gray-200"><li>Email: dinillandindonesia@gmail.com</li><li>Telepon: +62 813-9820-6022</li><li>Alamat: Jakarta, Indonesia</li></ul></div>
+            <div><h4 class="font-semibold mb-4">Ikuti Kami</h4><div class="flex space-x-4 mb-6">
+                    <a href="https://www.instagram.com/dinilland.id/" target="_blank" class="social-icon text-white hover:text-[var(--cream-bg)]"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.5" y1="6.5" y2="6.5"></line></svg></a>
+                    <a href="https://www.facebook.com/dinilland.fashion/?ref=_xav_ig_profile_page_web#" target="_blank" class="social-icon text-white hover:text-[var(--cream-bg)]"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                    <a href="https://wa.me/6281398206022" target="_blank" class="social-icon text-white hover:text-[var(--cream-bg)]"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></a>
+                </div></div>
+        </div>
+
+        <div class="text-center mt-10 border-t border-gray-600 pt-6">
+          <p class="text-xs text-gray-300">Copyright &copy; 2025 Dinilland.id. BWD01 Iwak Lele</p>
+        </div>
+      </footer>
+
+      <script>
+        function toggleMenu() {
+          const menu = document.getElementById('mobile-menu');
+          menu.classList.toggle('hidden');
+        }
+      </script>
+    </body>
+    </html>
